@@ -3,9 +3,10 @@ import { SunOutline } from './assets/icons/SunOutline';
 import { MoonOutline } from './assets/icons/MoonOutline';
 import logotipoOscuro from './assets/logotipo-oscuro.svg';
 import logotipoClaro from './assets/logotipo-claro.svg';
+
+// Asegúrate de que estas imágenes estén comprimidas en tu carpeta src/assets/
 import bambuBg from './assets/bambu-a1.webp';
 import makerBg from './assets/maker-portrait.jpg';
-
 import bazarImg from './assets/bazar.jpg';
 import personalizacionImg from './assets/personalizacion.jpg';
 import ingenieriaImg from './assets/ingenieria.jpg';
@@ -41,7 +42,6 @@ function App() {
 
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
 
-  // Intersection Observer para animaciones fluidas desde la izquierda y derecha
   useEffect(() => {
     const observerCallback = (entries) => {
       entries.forEach((entry) => {
@@ -232,7 +232,7 @@ function App() {
         {/* BANNERS DE LÍNEAS */}
         <div className="dynamic-lines-container">
           
-          {/* BAZAR: Entra de Izquierda a Derecha (Texto izq, imagen der) */}
+          {/* BAZAR (Entra de izquierda a derecha) */}
           <section 
             className="content-section full-width-section line-banner align-left"
             style={{
@@ -252,7 +252,7 @@ function App() {
             </div>
           </section>
 
-          {/* PERSONALIZACIÓN: Entra de Derecha a Izquierda (Texto der, imagen izq) */}
+          {/* PERSONALIZACIÓN (Entra de derecha a izquierda) */}
           <section 
             className="content-section full-width-section line-banner align-right"
             style={{
@@ -272,7 +272,7 @@ function App() {
             </div>
           </section>
 
-          {/* INGENIERÍA INVERSA: Entra de Izquierda a Derecha (Texto izq, imagen der) */}
+          {/* INGENIERÍA INVERSA (Entra de izquierda a derecha) */}
           <section 
             className="content-section full-width-section line-banner align-left"
             style={{
@@ -294,7 +294,7 @@ function App() {
 
         </div>
 
-        {/* CONTACTO (Solo las tarjetas de redes sociales aparecen y desaparecen con el scroll) */}
+        {/* CONTACTO */}
         <section id="contacto" className="content-section text-center">
           <div className="scroll-anim-left">
             <h2 
