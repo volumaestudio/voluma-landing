@@ -4,7 +4,7 @@ import { MoonOutline } from './assets/icons/MoonOutline';
 import logotipoOscuro from './assets/logotipo-oscuro.svg';
 import logotipoClaro from './assets/logotipo-claro.svg';
 
-// Asegúrate de que estas imágenes estén comprimidas en tu carpeta src/assets/
+// Imágenes comprimidas en src/assets/
 import bambuBg from './assets/bambu-a1.webp';
 import makerBg from './assets/maker-portrait.jpg';
 import bazarImg from './assets/bazar.jpg';
@@ -28,6 +28,16 @@ function App() {
 
   const [themeBtnColor, setThemeBtnColor] = useState('currentColor');
 
+  // DISPARADOR DE EVENTOS DE CONVERSIÓN PARA META ADS
+  const trackWhatsAppEvent = (tipoConversion) => {
+    if (typeof window.fbq === 'function') {
+      window.fbq('track', 'Contact', {
+        content_name: tipoConversion,
+        currency: 'USD'
+      });
+    }
+  };
+
   useEffect(() => {
     if (theme === 'light') {
       setServiciosColor('#0F172A');
@@ -42,6 +52,7 @@ function App() {
 
   const toggleTheme = () => setTheme(theme === 'dark' ? 'light' : 'dark');
 
+  // Detector de animaciones al hacer scroll
   useEffect(() => {
     const observerCallback = (entries) => {
       entries.forEach((entry) => {
@@ -70,6 +81,7 @@ function App() {
     };
   }, []);
 
+  // Detector de sección activa
   useEffect(() => {
     const handleScroll = () => {
       const scrollPos = window.scrollY;
@@ -116,7 +128,7 @@ function App() {
   return (
     <div className={`voluma-layout ${theme}`}>
       
-      {/* BOTÓN FLOTANTE */}
+      {/* BOTÓN FLOTANTE MODO OSCURO / CLARO */}
       <button 
         onClick={toggleTheme} 
         className="floating-theme-btn" 
@@ -206,6 +218,7 @@ function App() {
                 target="_blank" 
                 rel="noreferrer" 
                 className="line-theme-btn"
+                onClick={() => trackWhatsAppEvent('Boton Tienda Construccion')}
               >
                 <span>WhatsApp</span>
               </a>
@@ -246,7 +259,13 @@ function App() {
               <p className="line-desc">
                 Artículos prediseñados, figuras coleccionables, accesorios únicos y objetos listos para llevar que enamoran a primera vista.
               </p>
-              <a href="https://wa.me/c/584226346848" target="_blank" rel="noreferrer" className="line-theme-btn">
+              <a 
+                href="https://wa.me/c/584226346848" 
+                target="_blank" 
+                rel="noreferrer" 
+                className="line-theme-btn"
+                onClick={() => trackWhatsAppEvent('Catalogo Bazar')}
+              >
                 Ver productos
               </a>
             </div>
@@ -266,7 +285,13 @@ function App() {
               <p className="line-desc">
                 Diseñamos y fabricamos esa idea que tienes en la cabeza. Llaveros, logos, trofeos y regalos totalmente personalizados.
               </p>
-              <a href="https://wa.me/584226346848?text=%C2%A1Epa,%20chamo!%20Tengo%20una%20idea%20en%20mente%20y%20quiero%20ver%20si%20la%20podemos%20montar%20en%20tu%20impresora." target="_blank" rel="noreferrer" className="line-theme-btn">
+              <a 
+                href="https://wa.me/584226346848?text=%C2%A1Epa,%20chamo!%20Tengo%20una%20idea%20en%20mente%20y%20quiero%20ver%20si%20la%20podemos%20montar%20en%20tu%20impresora." 
+                target="_blank" 
+                rel="noreferrer" 
+                className="line-theme-btn"
+                onClick={() => trackWhatsAppEvent('Cotizar Idea')}
+              >
                 Cotizar idea
               </a>
             </div>
@@ -286,7 +311,13 @@ function App() {
               <p className="line-desc">
                 Recreamos repuestos rotos, piezas mecánicas descontinuadas y componentes exactos adaptados a requerimientos de alta resistencia.
               </p>
-              <a href="https://wa.me/584226346848?text=%C2%A1Epale!%20Se%20me%20rompi%C3%B3%20una%20pieza%20/%20repuesto%20y%20necesito%20ver%20si%20la%20podemos%20replicar%20a%20medida%20con%20ustedes." target="_blank" rel="noreferrer" className="line-theme-btn">
+              <a 
+                href="https://wa.me/584226346848?text=%C2%A1Epale!%20Se%20me%20rompi%C3%B3%20una%20pieza%20/%20repuesto%20y%20necesito%20ver%20si%20la%20podemos%20replicar%20a%20medida%20con%20ustedes." 
+                target="_blank" 
+                rel="noreferrer" 
+                className="line-theme-btn"
+                onClick={() => trackWhatsAppEvent('Consultar Ingenieria')}
+              >
                 Consultar pieza
               </a>
             </div>
@@ -310,7 +341,13 @@ function App() {
           </div>
           
           <div className="contact-grid scroll-anim-right">
-            <a href="https://wa.me/584226346848?text=%C2%A1Epa,%20mi%20gente!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20hacerles%20una%20consulta%20r%C3%A1pida." target="_blank" rel="noreferrer" className="contact-box card-whatsapp">
+            <a 
+              href="https://wa.me/584226346848?text=%C2%A1Epa,%20mi%20gente!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20hacerles%20una%20consulta%20r%C3%A1pida." 
+              target="_blank" 
+              rel="noreferrer" 
+              className="contact-box card-whatsapp"
+              onClick={() => trackWhatsAppEvent('Contacto General')}
+            >
               <div className="contact-text-center">
                 <h4>WhatsApp</h4>
                 <p>Consulta el catálogo</p>

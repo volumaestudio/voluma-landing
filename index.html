@@ -6,6 +6,26 @@
     
     <!-- FAVICON LOCAL -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- META PIXEL CODE - VOLUMA -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      
+      fbq('init', '1086466577189445');
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none" 
+           src="https://www.facebook.com/tr?id=1086466577189445&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- END META PIXEL CODE -->
     
     <!-- ========================================== -->
     <!-- METADATOS SEO Y GEOLOCALIZACIÓN - VOLUMA   -->
@@ -14,12 +34,12 @@
     <meta name="description" content="VOLUMA: De la idea al volumen. Impresión 3D a medida, diseño CAD, catálogo, servicio custom e ingeniería en Caracas, Venezuela." />
     <meta name="keywords" content="impresión 3D Caracas, diseño CAD, repuestos 3D, servicio custom, VOLUMA, filamento PLA PETG" />
 
-    <!-- OPEN GRAPH (Para que los enlaces se vean increíbles en WhatsApp, Instagram y Facebook) -->
+    <!-- OPEN GRAPH (Optimizado con el dominio propio) -->
     <meta property="og:site_name" content="VOLUMA Estudio" />
     <meta property="og:title" content="VOLUMA | Impresión 3D y Fabricación Digital" />
     <meta property="og:description" content="Transformamos tus ideas en realidades tangibles. Especialistas en impresión 3D a medida, diseño custom y repuestos de ingeniería en Caracas." />
     <meta property="og:type" content="business.business" />
-    <meta property="og:url" content="https://www.instagram.com/volumaestudio/" />
+    <meta property="og:url" content="https://volumaestudio.shop" />
     <meta property="og:image" content="/logo-dark.svg" />
     <meta property="og:locale" content="es_VE" />
 
@@ -37,8 +57,8 @@
       "@type": "LocalBusiness",
       "name": "VOLUMA Estudio",
       "image": "/logo-dark.svg",
-      "@id": "",
-      "url": "https://www.instagram.com/volumaestudio/",
+      "@id": "https://volumaestudio.shop",
+      "url": "https://volumaestudio.shop",
       "telephone": "+584226346848",
       "address": {
         "@type": "PostalAddress",
@@ -63,15 +83,15 @@
     </script>
 
     <!-- TIPOGRAFÍAS OFICIALES -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Outfit:wght@700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <!-- Contenedor principal donde se monta React -->
+    <!-- Contenedor principal de React -->
     <div id="root"></div>
 
-    <!-- Script principal de Vite y React -->
+    <!-- Script principal de Vite -->
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
